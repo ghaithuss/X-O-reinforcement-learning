@@ -24,19 +24,34 @@ class Board:
            if (self.cells[a]==self.cells[b]==self.cells[c] and self.cells[a]!="") :
                 return self.cells[a]
         return None
+    def is_full(self):
+        for i in self.cells:
+            if i!="X" and i!="O":
+                return False
+        return True
+            
 
 
 
-
-
-b = Board()
-b.play(0, "X"); b.play(4, "X"); b.play(8, "X")
-print(b.winner())        # X (diagonal)
-
-b2 = Board()
-b2.play(2, "O"); b2.play(5, "O"); b2.play(8, "O")
-print(b2.winner())       # O (column)
-
-b3 = Board()
-b3.play(0, "X"); b3.play(1, "O")
-print(b3.winner())       # None (nobody yet)
+board=Board()
+player="X"
+while True:
+    board.show()
+    position=int(input(f"Player{player} enter ur position between 0 and 8 :"))
+    move=board.play(position,player)
+    if move==False:
+        print("invalide move")
+        continue
+    
+    final_decision=board.winner()
+    if final_decision=="X" or final_decision=="O":
+        board.show()
+        print(f"the winner is {final_decision}")
+        break
+    elif board.is_full():
+        print("tie")
+        break
+    if player=="X":
+        player="O"
+    else:
+        player="X"
