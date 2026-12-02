@@ -37,7 +37,12 @@ board=Board()
 player="X"
 while True:
     board.show()
-    position=int(input(f"Player{player} enter ur position between 0 and 8 :"))
+    try:
+        position=int(input(f"Player{player} enter ur position between 0 and 8 :"))
+        
+    except ValueError:
+        print("enter a number bratuha!")
+        continue
     move=board.play(position,player)
     if move==False:
         print("invalide move")
