@@ -1,3 +1,4 @@
+from random import randint
 class Board:
     def __init__(self):
        self.cells=9*[""]
@@ -37,12 +38,19 @@ board=Board()
 player="X"
 while True:
     board.show()
-    try:
-        position=int(input(f"Player{player} enter ur position between 0 and 8 :"))
+    if player=="X":
+        try:
+            position=int(input(f"Player{player} enter ur position between 0 and 8 :"))
         
-    except ValueError:
-        print("enter a number bratuha!")
-        continue
+        except ValueError:
+            print("enter a number bratuha!")
+            continue
+    else:
+        position = randint(0, 8)
+        while board.cells[position] != "":     
+            position = randint(0, 8)
+        print(f"Computer plays {position}")
+
     move=board.play(position,player)
     if move==False:
         print("invalide move")
