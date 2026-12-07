@@ -30,41 +30,46 @@ class Board:
             if i!="X" and i!="O":
                 return False
         return True
+    def empty_cells(self):
+        empty=[i for i in range(9) if self.cells[i]==""]
+        return empty
+
+
             
 
+if __name__=="__main__":
 
-
-board=Board()
-player="X"
-while True:
-    board.show()
-    if player=="X":
-        try:
-            position=int(input(f"Player{player} enter ur position between 0 and 8 :"))
+ board=Board()
+ player="X"
+ while True:
+     board.show()
+     if player=="X":
+         try:
+             position=int(input(f"Player{player} enter ur position between 0 and 8 :"))
         
-        except ValueError:
-            print("enter a number bratuha!")
-            continue
-    else:
-        position = randint(0, 8)
-        while board.cells[position] != "":     
-            position = randint(0, 8)
-        print(f"Computer plays {position}")
+         except ValueError:
+             print("enter a number bratuha!")
+             continue
+     else:
+         position = randint(0, 8)
+         while board.cells[position] != "":     
+             position = randint(0, 8)
+         print(f"Computer plays {position}")
 
-    move=board.play(position,player)
-    if move==False:
+     move=board.play(position,player)
+     if move==False:
         print("invalide move")
         continue
     
-    final_decision=board.winner()
-    if final_decision=="X" or final_decision=="O":
+     final_decision=board.winner()
+     if final_decision=="X" or final_decision=="O":
         board.show()
         print(f"the winner is {final_decision}")
         break
-    elif board.is_full():
+     elif board.is_full():
         print("tie")
         break
-    if player=="X":
+     if player=="X":
         player="O"
-    else:
+     else:
         player="X"
